@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Siri AI</title>
+<style>
+body {
+  background: #101827;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  padding: 30px 15px;
+}
+h1 { color: #35c8ff; }
+#chat {
+  max-width: 500px;
+  margin: 25px auto;
+  background: #1d293b;
+  padding: 20px;
+  border-radius: 15px;
+  min-height: 180px;
+}
+input {
+  padding: 13px;
+  width: 65%;
+  border-radius: 8px;
+  border: none;
+}
+button {
+  padding: 12px;
+  margin: 5px;
+  border: none;
+  border-radius: 8px;
+  background: #16a8e0;
+  color: white;
+  cursor: pointer;
+}
+#messages { text-align: left; }
+</style>
+</head>
+<body>
+<h1>🤖 Siri AI</h1>
+<p>Your Personal AI Assistant</p>
+<div id="chat">
+<div id="messages">
+<p><b>Siri AI:</b> Hello! How can I help you?</p>
+</div>
+</div>
+<input id="question" placeholder="Ask Siri AI anything...">
+<button onclick="sendMessage()">Send</button>
+<button onclick="startVoice()">🎤 Speak</button>
+<script>
+function reply(text) {
+const messages = document.getElementById("messages");
+const p = document.createElement("p");
+p.textContent = "Siri AI: " + text;
+messages.appendChild(p);
+speechSynthesis.speak(new SpeechSynthesisUtterance(text));
+}
+function sendMessage() {
+const input = document.getElementById("question");
+const text = input.value.trim();
+if (!text) return;
+const messages = document.getElementById("messages");
+const p = document.createElement("p");
+p.textContent = "You: " + text;
+messages.appendChild(p);
+input.value = "";
+reply("Hello! Your Siri AI is ready. We will connect my AI brain in the next step.");
+}
+function startVoice() {
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (!SpeechRecognition) {
+alert("Please use Google Chrome for voice recognition.");
+return;
+}
+const recognition = new SpeechRecognition();
+recognition.lang = "en-IN";
+recognition.onresult = function(event) {
+document.getElementById("question").value = event.results[0][0].transcript;
+sendMessage();
+};
+recognition.start();
+}
+</script>
+</body>
+</html>
